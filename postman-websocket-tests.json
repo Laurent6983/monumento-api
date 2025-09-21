@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "Monumento API - Tests WebSocket & Monuments",
+    "description": "Collection de tests pour les notifications WebSocket et la création de monuments",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Créer un monument (Tour Eiffel)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"monument\": {\n    \"title\": \"Tour Eiffel\",\n    \"country\": \"France\",\n    \"city\": \"Paris\",\n    \"buildYear\": 1889,\n    \"picture\": \"tour-eiffel.jpg\",\n    \"description\": \"Tour emblématique de Paris construite pour l'Exposition universelle de 1889\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/monuments",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "monuments"]
+        },
+        "description": "Créer un nouveau monument (déclenche une notification WebSocket)"
+      }
+    },
+    {
+      "name": "2. Créer un monument (Arc de Triomphe)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"monument\": {\n    \"title\": \"Arc de Triomphe\",\n    \"country\": \"France\",\n    \"city\": \"Paris\",\n    \"buildYear\": 1806,\n    \"picture\": \"arc-de-triomphe.jpg\",\n    \"description\": \"Construit pour célébrer les victoires de Napoléon Bonaparte\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/monuments",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "monuments"]
+        },
+        "description": "Créer un autre monument pour tester les notifications WebSocket"
+      }
+    },
+    {
+      "name": "3. Créer un monument (Statue de la Liberté)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"monument\": {\n    \"title\": \"Statue de la Liberté\",\n    \"country\": \"États-Unis\",\n    \"city\": \"New York\",\n    \"buildYear\": 1886,\n    \"picture\": \"statue-liberte.jpg\",\n    \"description\": \"Symbole de liberté offert par la France aux États-Unis\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/monuments",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "monuments"]
+        },
+        "description": "Créer un troisième monument pour des tests multiples"
+      }
+    },
+    {
+      "name": "4. Récupérer tous les monuments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/monuments",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "monuments"]
+        },
+        "description": "Récupérer la liste de tous les monuments créés"
+      }
+    },
+    {
+      "name": "5. Test d'erreur - Monument invalide",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"monument\": {\n    \"title\": \"\",\n    \"country\": \"\",\n    \"city\": \"Test City\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/monuments",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "monuments"]
+        },
+        "description": "Tester la gestion d'erreurs avec des données invalides"
+      }
+    }
+  ]
+}

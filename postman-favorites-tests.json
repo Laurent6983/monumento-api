@@ -1,0 +1,183 @@
+{
+  "info": {
+    "name": "Monumento API - Tests Favoris",
+    "description": "Collection de tests pour les fonctionnalités de favoris",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Consulter les favoris (liste vide)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "{{userId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/favorites",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "favorites"]
+        },
+        "description": "Récupérer la liste des favoris d'un utilisateur (devrait être vide au départ)"
+      }
+    },
+    {
+      "name": "2. Ajouter un monument aux favoris",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "{{userId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/favorites/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "favorites", "1"]
+        },
+        "description": "Ajouter le monument avec l'ID 1 aux favoris de l'utilisateur"
+      }
+    },
+    {
+      "name": "3. Consulter les favoris (avec un favori)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "{{userId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/favorites",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "favorites"]
+        },
+        "description": "Récupérer la liste des favoris (devrait contenir le monument ajouté)"
+      }
+    },
+    {
+      "name": "4. Ajouter un autre monument aux favoris",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "{{userId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/favorites/2",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "favorites", "2"]
+        },
+        "description": "Ajouter le monument avec l'ID 2 aux favoris"
+      }
+    },
+    {
+      "name": "5. Consulter les favoris (avec deux favoris)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "{{userId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/favorites",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "favorites"]
+        },
+        "description": "Récupérer la liste des favoris (devrait contenir 2 monuments)"
+      }
+    },
+    {
+      "name": "6. Tester le doublon (devrait échouer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "{{userId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/favorites/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "favorites", "1"]
+        },
+        "description": "Tenter d'ajouter le même monument deux fois (devrait retourner une erreur 400)"
+      }
+    },
+    {
+      "name": "7. Supprimer un favori",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "{{userId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/favorites/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "favorites", "1"]
+        },
+        "description": "Supprimer le monument avec l'ID 1 des favoris"
+      }
+    },
+    {
+      "name": "8. Consulter les favoris (après suppression)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "{{userId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/favorites",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "favorites"]
+        },
+        "description": "Récupérer la liste des favoris (devrait contenir 1 monument)"
+      }
+    },
+    {
+      "name": "9. Tester la suppression d'un favori inexistant",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "{{userId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/favorites/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "favorites", "999"]
+        },
+        "description": "Tenter de supprimer un favori qui n'existe pas (devrait retourner une erreur 404)"
+      }
+    }
+  ]
+}
